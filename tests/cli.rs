@@ -2,7 +2,7 @@ use anyhow::{Ok, Result};
 use assert_cmd::Command;
 use predicates::prelude::*;
 use pretty_assertions::assert_eq;
-use rand::{distr::Alphanumeric, Rng, rngs::OsRng};
+use rand::{distr::Alphanumeric, Rng};
 use std::fs;
 
 const PRG: &str = "catr";
@@ -148,31 +148,31 @@ fn spiders_b() -> Result<()> {
 // -----------------------------
 #[test]
 fn bustle() -> Result<()> {
-    run(&[BUSTLE], "tests/expected/bustle.txt.out")
+    run(&[BUSTLE], "tests/expected/the-bustle.txt.out")
 }
 
 #[test]
 fn bustle_n() -> Result<()> {
-    run(&["-n", BUSTLE], "tests/expected/bustle.txt.n.out")
+    run(&["-n", BUSTLE], "tests/expected/the-bustle.txt.n.out")
 }
 
 #[test]
 fn bustle_b() -> Result<()> {
-    run(&["-b", BUSTLE], "tests/expected/bustle.txt.b.out")
+    run(&["-b", BUSTLE], "tests/expected/the-bustle.txt.b.out")
 }
 
 // -----------------------------
 #[test]
 fn all() -> Result<()> {
-    run(&[FOX, SPIDERS, BUSTLE], "tests/expected/all.txt.out")
+    run(&[FOX, SPIDERS, BUSTLE], "tests/expected/all.out")
 }
 
 #[test]
 fn all_n() -> Result<()> {
-    run(&[FOX, SPIDERS, BUSTLE, "-n"], "tests/expected/all.txt.n.out")
+    run(&[FOX, SPIDERS, BUSTLE, "-n"], "tests/expected/all.n.out")
 }
 
 #[test]
 fn all_b() -> Result<()> {
-    run(&[FOX, SPIDERS, BUSTLE, "-b"], "tests/expected/all.txt.b.out")
+    run(&[FOX, SPIDERS, BUSTLE, "-b"], "tests/expected/all.b.out")
 }
